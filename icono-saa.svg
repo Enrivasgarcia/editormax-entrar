@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<defs>
+<linearGradient id="mds" x1="7" y1="26" x2="25" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9A4E0C"/><stop offset="0.42" stop-color="#E08A1E"/><stop offset="1" stop-color="#FFD15C"/></linearGradient>
+<radialGradient id="mdt" cx="16" cy="2" r="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A1F12"/><stop offset="1" stop-color="#120E0A"/></radialGradient>
+<linearGradient id="mdr" x1="16" y1="0" x2="16" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC233" stop-opacity="0.55"/><stop offset="1" stop-color="#FFC233" stop-opacity="0.08"/></linearGradient>
+</defs>
+<rect width="32" height="32" rx="9" fill="url(#mdt)"/>
+<rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="url(#mdr)"/>
+<path d="M20.4 9H13.2a3.5 3.5 0 0 0 0 7h5.6a3.5 3.5 0 0 1 0 7H8.6" fill="none" stroke="url(#mds)" stroke-width="3.8"/>
+<path d="M24.4 5.9l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8z" fill="#FFD15C"/>
+</svg>

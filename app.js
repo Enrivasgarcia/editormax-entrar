@@ -12,6 +12,11 @@
   const ver = (p) => PANTALLAS.forEach((x) => { $(x).hidden = x !== p; });
   const fallo = (m) => { $("error-texto").textContent = m; ver("error"); };
   const GASTADO = "Ese enlace ya se ha usado o ha caducado. Pide otro.";
+  // DE QUIÉN HABLA LA PÁGINA (02/12): de EditorMax o, para quien entra por el conector del Skool, de la academia. Lo averigua voz.js, en la cabecera,
+  // y pone las palabras escritas en index.html; aquí hace falta el nombre del conector para las frases que se escriben desde este fichero. Ninguna
+  // pantalla se enseña antes de saberlo (arrancar)
+  const VOZ = window.EM_VOZ ?? { conector: "EditorMax", lista: Promise.resolve("editormax") };
+  const CADUCADA = () => `Esta conexión ha caducado. Vuelve a Claude y conecta ${VOZ.conector} otra vez.`;
 
   // EL CÓDIGO (17/11). Seis cifras: las que pone Auth (Authentication › Sign In / Providers › Email › Email OTP Length) y las casillas de la página.
   const CIFRAS = 6;
@@ -99,6 +104,7 @@
 
   async function arrancar() {
     const enlace = delEnlace();
+    await VOZ.lista;
     if (!CFG.supabaseUrl || !CFG.publishableKey || !CFG.entrar) return fallo("Esta página no está configurada.");
     // la sesión del enlace se lee aquí, a mano (delEnlace): la librería no mira la dirección
     const crear = (auth) => window.supabase.createClient(CFG.supabaseUrl, CFG.publishableKey, { auth: { flowType: "implicit", detectSessionInUrl: false, ...auth } });
@@ -338,7 +344,7 @@
   async function autorizar(sb, id, email, { confirmar = false, base = sb } = {}) {
     const { data, error } = await sb.auth.oauth.getAuthorizationDetails(id);
     // la sesión se queda en este navegador: al conectar otra vez desde Claude no hace falta otro correo
-    if (error || !data) { olvidar(); return fallo("Esta conexión ha caducado. Vuelve a Claude y conecta EditorMax otra vez."); }
+    if (error || !data) { olvidar(); return fallo(CADUCADA()); }
     const yaAutorizada = !("authorization_id" in data);
     // ya autorizada antes: solo se vuelve sin preguntar si la vuelta es a este ordenador (la terminal). Si es a Claude, en internet, siempre se enseña
     // la cuenta y el recordatorio y hace falta el clic: sin él, abrir un enlace de autorización (o que una página lleve a él) devolvía la conexión
@@ -354,8 +360,8 @@
     // (Enrique, 14/11: «make it a small, calm reminder, not an alarm. I accept that risk as it is»): antes del botón va un recordatorio corto, no un aviso.
     // Una desde la terminal vuelve a este ordenador: solo puede haberla empezado alguien en él.
     $("solo-si").textContent = d.claude
-      ? "Autoriza solo si acabas de conectar EditorMax en tu Claude."
-      : "Autoriza solo si acabas de conectar EditorMax tú, en este ordenador.";
+      ? `Autoriza solo si acabas de conectar ${VOZ.conector} en tu Claude.`
+      : `Autoriza solo si acabas de conectar ${VOZ.conector} tú, en este ordenador.`;
     $("cuenta").textContent = email;
     $("autorizar-si").disabled = $("autorizar-no").disabled = false;
     ver("autorizar");
@@ -365,7 +371,7 @@
       if (r.error || !r.data?.redirect_url) {
         // si la conexión caducó mientras la pantalla estaba abierta (dura 10 minutos), reintentar no sirve: se dice lo que hay que hacer
         const sigue = await sb.auth.oauth.getAuthorizationDetails(id).catch(() => null);
-        if (!sigue || sigue.error || !sigue.data) { olvidar(); return fallo("Esta conexión ha caducado. Vuelve a Claude y conecta EditorMax otra vez."); }
+        if (!sigue || sigue.error || !sigue.data) { olvidar(); return fallo(CADUCADA()); }
         $("autorizar-si").disabled = $("autorizar-no").disabled = false;
         return fallo("No se pudo completar. Vuelve a intentarlo.");
       }

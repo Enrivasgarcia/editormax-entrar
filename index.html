@@ -9,6 +9,8 @@
   <title>EditorMax OS · Entrar</title>
   <link rel="icon" type="image/svg+xml" href="icono.svg">
   <link rel="stylesheet" href="estilo.css">
+  <script src="config.js"></script>
+  <script src="voz.js"></script>
 </head>
 <body>
 <main>
@@ -24,13 +26,13 @@
     </svg>
     <span class="marca-nombre">EditorMax <span class="marca-os">OS</span></span>
   </div>
-  <p class="lema">El sistema de edición para Claude</p>
+  <p class="lema" data-voz="lema">El sistema de edición para Claude</p>
 
   <section id="cargando"><p role="status">Un momento…</p></section>
 
   <section id="correo" hidden>
-    <h1>Entra en <span class="oro">EditorMax OS</span></h1>
-    <p>Usa el email con el que lo compraste.</p>
+    <h1>Entra en <span class="oro" data-voz="nombre">EditorMax OS</span></h1>
+    <p data-voz="usa">Usa el email con el que lo compraste.</p>
     <p id="correo-aviso" class="aviso" role="alert" hidden></p>
     <form id="form-correo">
       <label for="email">Tu email</label>
@@ -65,7 +67,7 @@
   </section>
 
   <section id="confirmar" hidden>
-    <h1>Entra en <span class="oro">EditorMax OS</span></h1>
+    <h1>Entra en <span class="oro" data-voz="nombre">EditorMax OS</span></h1>
     <p>Has abierto el botón de tu correo. Pulsa para entrar.</p>
     <p id="confirmar-aviso" class="aviso" role="alert" hidden></p>
     <button id="confirmar-si" type="button">Entrar</button>
@@ -73,7 +75,7 @@
 
   <section id="autorizar" hidden>
     <h1>Autorizar <span id="app-nombre" class="oro"></span></h1>
-    <p class="con-cuenta">Conecta EditorMax OS con esta cuenta:</p>
+    <p class="con-cuenta" data-voz="conecta">Conecta EditorMax OS con esta cuenta:</p>
     <p class="cuenta"><strong id="cuenta"></strong></p>
     <p id="solo-si" class="solo-si">Autoriza solo si acabas de conectar EditorMax tú.</p>
     <button id="autorizar-si" type="button">Autorizar</button>
@@ -84,7 +86,7 @@
   <section id="listo" hidden>
     <div class="entrado" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1>Ya has <span class="oro">entrado</span></h1>
-    <p>Vuelve a Claude y conecta EditorMax.</p>
+    <p data-voz="vuelve">Vuelve a Claude y conecta EditorMax.</p>
   </section>
 
   <section id="otra" hidden>
@@ -97,10 +99,9 @@
     <p id="error-texto" role="alert"></p>
   </section>
 
-  <p class="pie">Grabas. Lo sueltas. Te lo devuelve editado.</p>
+  <p class="pie" data-voz="pie">Grabas. Lo sueltas. Te lo devuelve editado.</p>
 </main>
 <script src="vendor/supabase.js"></script>
-<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
