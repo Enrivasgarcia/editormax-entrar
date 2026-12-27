@@ -4,104 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0b0908">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
-  <title>EditorMax OS · Entrar</title>
-  <link rel="icon" type="image/svg+xml" href="icono.svg">
-  <link rel="stylesheet" href="estilo.css">
-  <script src="config.js"></script>
-  <script src="voz.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Esta página se ha movido</title>
+  <link rel="icon" type="image/svg+xml" href="/editormax-entrar/icono.svg">
+  <link rel="stylesheet" href="/editormax-entrar/estilo.css">
+  <script src="/editormax-entrar/movido.js"></script>
 </head>
 <body>
 <main>
-  <div class="marca">
-    <svg class="marca-icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="marca-tinta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#ffc233"/><stop offset="1" stop-color="#e08a1e"/></linearGradient>
-        <linearGradient id="marca-fondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211810"/><stop offset="1" stop-color="#0b0908"/></linearGradient>
-      </defs>
-      <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#marca-fondo)"/>
-      <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#ffc233" stroke-opacity=".5" stroke-width="1.5"/>
-      <path fill="url(#marca-tinta)" d="M19 15h27v8.5H28.5v4.5H43v8H28.5v4.5H46V49H19z"/>
-    </svg>
-    <span class="marca-nombre">EditorMax <span class="marca-os">OS</span></span>
-  </div>
-  <p class="lema" data-voz="lema">El sistema de edición para Claude</p>
-
-  <section id="cargando"><p role="status">Un momento…</p></section>
-
-  <section id="correo" hidden>
-    <h1>Entra en <span class="oro" data-voz="nombre">EditorMax OS</span></h1>
-    <p data-voz="usa">Usa el email con el que lo compraste.</p>
-    <p id="correo-aviso" class="aviso" role="alert" hidden></p>
-    <form id="form-correo">
-      <label for="email">Tu email</label>
-      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" required>
-      <button id="enviar" type="submit">Continuar</button>
-    </form>
+  <section>
+    <h1>Esta página se ha movido</h1>
+    <p>Ahora está en <a href="https://entrar.saasacademyai.com/">entrar.saasacademyai.com</a>.</p>
   </section>
-
-  <section id="enviado" hidden>
-    <h1>Revisa tu <span class="oro">correo</span></h1>
-    <p id="enviado-enlace">Si <strong class="enviado-a"></strong> tiene acceso, te hemos enviado un enlace para entrar. Ábrelo en este ordenador.</p>
-    <p id="enviado-codigo" hidden>Si <strong class="enviado-a"></strong> tiene acceso, te hemos enviado un código de 6 cifras. Escríbelo o pégalo aquí.</p>
-    <p id="enviado-ambos" hidden>Si <strong class="enviado-a"></strong> tiene acceso, te hemos enviado un código de 6 cifras. Escríbelo o pégalo aquí, o pulsa el botón del correo en este ordenador.</p>
-    <form id="form-codigo" hidden novalidate>
-      <label for="codigo">Código de 6 cifras</label>
-      <div id="casillas" class="casillas">
-        <input id="codigo" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="codigo-error">
-        <span class="casilla" aria-hidden="true"></span>
-        <span class="casilla" aria-hidden="true"></span>
-        <span class="casilla" aria-hidden="true"></span>
-        <span class="casilla" aria-hidden="true"></span>
-        <span class="casilla" aria-hidden="true"></span>
-        <span class="casilla" aria-hidden="true"></span>
-      </div>
-      <p id="codigo-error" class="aviso" role="alert" hidden></p>
-      <button id="entrar-codigo" type="submit">Entrar</button>
-      <p id="codigo-estado" class="estado" role="status"></p>
-      <p id="otro-espera" class="otro">¿No te llega? Podrás pedir otro código en <span id="otro-segundos">30</span> s.</p>
-      <button id="otro-codigo" class="enlace" type="button" hidden>Enviar un código nuevo</button>
-      <button id="otro-correo" class="enlace" type="button">Usar otro email</button>
-    </form>
-  </section>
-
-  <section id="confirmar" hidden>
-    <h1>Entra en <span class="oro" data-voz="nombre">EditorMax OS</span></h1>
-    <p>Has abierto el botón de tu correo. Pulsa para entrar.</p>
-    <p id="confirmar-aviso" class="aviso" role="alert" hidden></p>
-    <button id="confirmar-si" type="button">Entrar</button>
-  </section>
-
-  <section id="autorizar" hidden>
-    <h1>Autorizar <span id="app-nombre" class="oro"></span></h1>
-    <p class="con-cuenta" data-voz="conecta">Conecta EditorMax OS con esta cuenta:</p>
-    <p class="cuenta"><strong id="cuenta"></strong></p>
-    <p id="solo-si" class="solo-si">Autoriza solo si acabas de conectar EditorMax tú.</p>
-    <button id="autorizar-si" type="button">Autorizar</button>
-    <button id="autorizar-no" class="secundario" type="button">Cancelar</button>
-    <button id="cambiar" class="enlace" type="button">Usar otra cuenta</button>
-  </section>
-
-  <section id="listo" hidden>
-    <div class="entrado" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1>Ya has <span class="oro">entrado</span></h1>
-    <p data-voz="vuelve">Vuelve a Claude y conecta EditorMax.</p>
-  </section>
-
-  <section id="otra" hidden>
-    <h1>Ya has <span class="oro">entrado</span></h1>
-    <p>Sigue en la pestaña que se ha abierto desde el correo. Esta ya la puedes cerrar.</p>
-  </section>
-
-  <section id="error" hidden>
-    <h1>No se ha podido conectar</h1>
-    <p id="error-texto" role="alert"></p>
-  </section>
-
-  <p class="pie" data-voz="pie">Grabas. Lo sueltas. Te lo devuelve editado.</p>
 </main>
-<script src="vendor/supabase.js"></script>
-<script src="app.js"></script>
 </body>
 </html>
